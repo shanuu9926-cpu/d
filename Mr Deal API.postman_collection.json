@@ -1,0 +1,1184 @@
+{
+  "info": {
+    "_postman_id": "454d80bd-fde8-45ee-aafe-d15b057245be",
+    "name": "Mr Deal API",
+    "description": "Auto-generated API collection for Mr Deal Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52550888",
+    "_collection_link": "https://go.postman.co/collection/52550888-454d80bd-fde8-45ee-aafe-d15b057245be?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "App",
+      "item": [
+        {
+          "name": "Auth",
+          "item": [
+            {
+              "name": "Register",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "first_name",
+                      "value": "John",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_name",
+                      "value": "Doe",
+                      "type": "text"
+                    },
+                    {
+                      "key": "email",
+                      "value": "john.doe@example.com",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Password123",
+                      "type": "text"
+                    },
+                    {
+                      "key": "confirm_password",
+                      "value": "Password123",
+                      "type": "text"
+                    },
+                    {
+                      "key": "apply_for_trade",
+                      "value": "false",
+                      "type": "text"
+                    },
+                    {
+                      "key": "company_name",
+                      "value": "Smith Trading Ltd",
+                      "type": "text"
+                    },
+                    {
+                      "key": "vat_number",
+                      "value": "GB123456789",
+                      "type": "text"
+                    },
+                    {
+                      "key": "trade_license",
+                      "type": "file",
+                      "description": "Trade license document (PDF)",
+                      "src": []
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"Password123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Verify Email",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/auth/verify-email?token=gaaaha2626262ysabs",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "auth",
+                    "verify-email"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "gaaaha2626262ysabs",
+                      "description": "token parameter"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Resend Verification",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"john.doe@example.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/auth/resend-verification",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "auth",
+                    "resend-verification"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Request Password Reset",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"john.doe@example.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/auth/request-password-reset",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "auth",
+                    "request-password-reset"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Reset Password",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"token\": \"your-reset-token-here\",\n  \"password\": \"NewPassword123\",\n  \"confirm_password\": \"NewPassword123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/auth/reset-password",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "auth",
+                    "reset-password"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Profile",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/auth/profile",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "auth",
+                    "profile"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Products",
+          "item": [
+            {
+              "name": "Products",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/products?page=1&limit=20&category=5&brand=3&min_price=10&max_price=500&in_stock=true&has_lead_time=false&search=kitchen&sort_by=price_low&tags=1,2,3",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "page parameter"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "limit parameter"
+                    },
+                    {
+                      "key": "category",
+                      "value": "5",
+                      "description": "category parameter"
+                    },
+                    {
+                      "key": "brand",
+                      "value": "3",
+                      "description": "brand parameter"
+                    },
+                    {
+                      "key": "min_price",
+                      "value": "10",
+                      "description": "min_price parameter"
+                    },
+                    {
+                      "key": "max_price",
+                      "value": "500",
+                      "description": "max_price parameter"
+                    },
+                    {
+                      "key": "in_stock",
+                      "value": "true",
+                      "description": "in_stock parameter"
+                    },
+                    {
+                      "key": "has_lead_time",
+                      "value": "false",
+                      "description": "has_lead_time parameter"
+                    },
+                    {
+                      "key": "search",
+                      "value": "kitchen",
+                      "description": "search parameter"
+                    },
+                    {
+                      "key": "sort_by",
+                      "value": "price_low",
+                      "description": "sort_by parameter"
+                    },
+                    {
+                      "key": "tags",
+                      "value": "1,2,3",
+                      "description": "tags parameter"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "{slug}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/products/:slug?page=1&limit=20&category=5&brand=3&min_price=10&max_price=500&in_stock=true&has_lead_time=false&search=kitchen&sort_by=price_low&tags=1,2,3",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "products",
+                    ":slug"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "page parameter"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "limit parameter"
+                    },
+                    {
+                      "key": "category",
+                      "value": "5",
+                      "description": "category parameter"
+                    },
+                    {
+                      "key": "brand",
+                      "value": "3",
+                      "description": "brand parameter"
+                    },
+                    {
+                      "key": "min_price",
+                      "value": "10",
+                      "description": "min_price parameter"
+                    },
+                    {
+                      "key": "max_price",
+                      "value": "500",
+                      "description": "max_price parameter"
+                    },
+                    {
+                      "key": "in_stock",
+                      "value": "true",
+                      "description": "in_stock parameter"
+                    },
+                    {
+                      "key": "has_lead_time",
+                      "value": "false",
+                      "description": "has_lead_time parameter"
+                    },
+                    {
+                      "key": "search",
+                      "value": "kitchen",
+                      "description": "search parameter"
+                    },
+                    {
+                      "key": "sort_by",
+                      "value": "price_low",
+                      "description": "sort_by parameter"
+                    },
+                    {
+                      "key": "tags",
+                      "value": "1,2,3",
+                      "description": "tags parameter"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "slug"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "{productId} - Related",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/products/:productId/related?page=1&limit=20&category=5&brand=3&min_price=10&max_price=500&in_stock=true&has_lead_time=false&search=kitchen&sort_by=price_low&tags=1,2,3",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "products",
+                    ":productId",
+                    "related"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "page parameter"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "limit parameter"
+                    },
+                    {
+                      "key": "category",
+                      "value": "5",
+                      "description": "category parameter"
+                    },
+                    {
+                      "key": "brand",
+                      "value": "3",
+                      "description": "brand parameter"
+                    },
+                    {
+                      "key": "min_price",
+                      "value": "10",
+                      "description": "min_price parameter"
+                    },
+                    {
+                      "key": "max_price",
+                      "value": "500",
+                      "description": "max_price parameter"
+                    },
+                    {
+                      "key": "in_stock",
+                      "value": "true",
+                      "description": "in_stock parameter"
+                    },
+                    {
+                      "key": "has_lead_time",
+                      "value": "false",
+                      "description": "has_lead_time parameter"
+                    },
+                    {
+                      "key": "search",
+                      "value": "kitchen",
+                      "description": "search parameter"
+                    },
+                    {
+                      "key": "sort_by",
+                      "value": "price_low",
+                      "description": "sort_by parameter"
+                    },
+                    {
+                      "key": "tags",
+                      "value": "1,2,3",
+                      "description": "tags parameter"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "productId"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Check Stock",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"variant_id\": 4,\n  \"sub_variant_id\": 1,\n  \"quantity\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/products/check-stock",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "products",
+                    "check-stock"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Cart",
+          "item": [
+            {
+              "name": "Add",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"product_id\": 1,\n  \"variant_id\": 4,\n  \"sub_variant_id\": 1,\n  \"quantity\": 2\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/cart/add",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "cart",
+                    "add"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cart",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/cart",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "cart"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Summary",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/cart/summary",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "cart",
+                    "summary"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Item - {itemId}",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quantity\": 3\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/cart/item/:itemId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "cart",
+                    "item",
+                    ":itemId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "itemId"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Item - {itemId}",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/cart/item/:itemId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "cart",
+                    "item",
+                    ":itemId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "itemId"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Clear",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/cart/clear",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "cart",
+                    "clear"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Location",
+          "item": [
+            {
+              "name": "Countries",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/location/countries",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "location",
+                    "countries"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Countries - {countryId} - States",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/location/countries/:countryId/states",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "location",
+                    "countries",
+                    ":countryId",
+                    "states"
+                  ],
+                  "variable": [
+                    {
+                      "key": "countryId"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "States - {stateId} - Cities",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/location/states/:stateId/cities?stateId=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "location",
+                    "states",
+                    ":stateId",
+                    "cities"
+                  ],
+                  "query": [
+                    {
+                      "key": "stateId",
+                      "value": "1",
+                      "description": "stateId parameter"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "stateId"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Address",
+          "item": [
+            {
+              "name": "Address",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/address",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "address"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "{id}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/address/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "address",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Address",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"address_type\": \"home\",\n  \"label\": \"Home Address\",\n  \"contact_name\": \"John Doe\",\n  \"phone\": \"+971501234567\",\n  \"address_line_1\": \"Building 123, Street 45\",\n  \"country\": 1,\n  \"state\": 10,\n  \"city\": 100,\n  \"postal_code\": \"12345\",\n  \"is_default\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/address",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "address"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "{id}",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"address_type\": \"home\",\n  \"label\": \"Home Address\",\n  \"contact_name\": \"John Doe\",\n  \"phone\": \"+971501234567\",\n  \"address_line_1\": \"Building 123, Street 45\",\n  \"country\": 1,\n  \"state\": 10,\n  \"city\": 100,\n  \"postal_code\": \"12345\",\n  \"is_default\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/address/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "address",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "{id}",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/address/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "address",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "{id} - Set Default",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"address_type\": \"home\",\n  \"label\": \"Home Address\",\n  \"contact_name\": \"John Doe\",\n  \"phone\": \"+971501234567\",\n  \"address_line_1\": \"Building 123, Street 45\",\n  \"country\": 1,\n  \"state\": 10,\n  \"city\": 100,\n  \"postal_code\": \"12345\",\n  \"is_default\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/address/:id/set-default",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "address",
+                    ":id",
+                    "set-default"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Wishlist",
+          "item": [
+            {
+              "name": "Add - {productId}",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Example Name\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/app/v1/wishlist/add/:productId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "app",
+                    "v1",
+                    "wishlist",
+                    "add",
+                    ":productId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "productId"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4545/api/v1",
+      "type": "string"
+    }
+  ]
+}
